@@ -1,16 +1,61 @@
-# React + Vite
+# Sakchyam Rauniyar — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A personal portfolio built with an **editorial / brutalist** design language: warm paper, ink,
+acid-lime accents, big Fraunces serif type, hard shadows and tactile motion.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **Vite**
+- **Tailwind CSS v4**
+- **Framer Motion** for motion
+- **Lucide** icons
 
-## React Compiler
+## Sections
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Hero · About · Education · Projects · Skills · Contact
 
-## Expanding the Oxlint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173
+
+## Build
+
+```bash
+npm run build      # production build (root base)
+npm run preview    # preview the build
+```
+
+## Deploy to GitHub Pages
+
+The site is published from the `gh-pages` branch at:
+
+**https://sakshamrauniyarwork-art.github.io/portfolio/**
+
+To publish updates:
+
+```bash
+npm run deploy
+```
+
+This builds with `--base=/portfolio/` and pushes `dist` to the `gh-pages` branch.
+GitHub Pages then serves it automatically.
+
+> If you rename the repository, update the `--base` value in the `build:pages`
+> script inside `package.json`.
+
+## Editing content
+
+| What | Where |
+| --- | --- |
+| Hero / name / intro | `src/sections/Hero.jsx` |
+| About copy + stats | `src/sections/About.jsx` |
+| Education | `src/sections/Education.jsx` |
+| Projects | `src/sections/Projects.jsx` |
+| Skills | `src/sections/Skills.jsx` |
+| Email / social links | `src/sections/Contact.jsx` |
+| Colors / fonts / theme | `src/index.css` |
