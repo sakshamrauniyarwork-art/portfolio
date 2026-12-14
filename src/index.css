@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ece6d8;
+  --color-paper-2: #e3dccb;
+  --color-paper-3: #d6cdb7;
+  --color-ink: #16130f;
+  --color-ink-soft: #332d24;
+  --color-lime: #c9f24a;
+  --color-lime-dark: #a9d61f;
+  --color-vermilion: #ff4d1c;
+  --color-muted: #6f6759;
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+  border-left: 1px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+  border: 2px solid var(--color-paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-vermilion);
+}
+
+/* Hide native cursor when custom cursor is active */
+body.has-custom-cursor,
+body.has-custom-cursor a,
+body.has-custom-cursor button,
+body.has-custom-cursor input,
+body.has-custom-cursor textarea,
+body.has-custom-cursor label {
+  cursor: none;
+}
+
+/* ---------- Utilities ---------- */
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-ink);
+}
+@media (min-width: 768px) {
+  .text-outline {
+    -webkit-text-stroke-width: 3px;
+  }
+}
+
+.shadow-brutal {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+.shadow-brutal-lg {
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+.shadow-brutal-v {
+  box-shadow: 4px 4px 0 0 var(--color-vermilion);
+}
+.shadow-brutal-lime {
+  box-shadow: 4px 4px 0 0 var(--color-lime);
+}
+
+.no-underline-tail {
+  text-decoration: none;
+}
+
+/* Paper grain */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+}
+
+/* Halftone dot texture */
+.halftone {
+  background-image: radial-gradient(var(--color-ink) 1.1px, transparent 1.2px);
+  background-size: 9px 9px;
+}
+
+/* Faint column rules */
+.paper-lines {
+  background-image: linear-gradient(
+    to right,
+    rgba(22, 19, 15, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+}
+
+/* Halftone in lime */
+.lime-dots {
+  background-color: var(--color-lime);
+  background-image: radial-gradient(var(--color-ink) 1.1px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+
+/* Animated link underline */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 2px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+.animate-marquee-slow {
+  animation: marquee 46s linear infinite;
+}
+
+/* Reveal helper for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
