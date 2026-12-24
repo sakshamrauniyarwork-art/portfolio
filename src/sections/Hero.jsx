@@ -127,7 +127,7 @@ export default function Hero() {
             <div className="grid grid-cols-3 divide-x-2 divide-ink border-t-2 border-ink">
               {[
                 { n: "3.25", l: "GPA" },
-                { n: "02", l: "Builds" },
+                { n: "03", l: "Builds" },
                 { n: "∞", l: "Curiosity" },
               ].map((s) => (
                 <div key={s.l} className="p-3 text-center">

@@ -24,6 +24,17 @@ const projects = [
     link: "#",
     repo: "#",
   },
+  {
+    index: "03",
+    title: "BookMind",
+    subtitle: "A smarter way to read",
+    description:
+      "A personal project exploring books through an AI lens — BookMind is a reading companion built to help you discover, organize, and get more out of the books you read.",
+    tags: ["AI", "Web App", "Books"],
+    visual: "book",
+    link: "#",
+    repo: "#",
+  },
 ];
 
 const fadeUp = {
@@ -158,6 +169,90 @@ function BrowserMock() {
   );
 }
 
+function BookVisual() {
+  return (
+    <svg viewBox="0 0 240 200" className="h-full w-full" aria-hidden>
+      {/* idea spark — the "mind" */}
+      <motion.g
+        animate={{ y: [0, -4, 0], rotate: [0, 6, 0] }}
+        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+        style={{ transformOrigin: "120px 34px" }}
+      >
+        {[0, 45, 90, 135].map((deg) => (
+          <line
+            key={deg}
+            x1="120"
+            y1="6"
+            x2="120"
+            y2="17"
+            stroke="#ff4d1c"
+            strokeWidth="3"
+            strokeLinecap="round"
+            transform={`rotate(${deg} 120 34)`}
+          />
+        ))}
+        <circle cx="120" cy="34" r="11" fill="#c9f24a" stroke="#16130f" strokeWidth="3" />
+      </motion.g>
+
+      {/* ink cover */}
+      <path d="M120 78 C98 68 64 66 34 74 L34 172 C64 164 98 166 120 176 Z" fill="#16130f" />
+      <path d="M120 78 C142 68 176 66 206 74 L206 172 C176 164 142 166 120 176 Z" fill="#16130f" />
+
+      {/* pages */}
+      <path
+        d="M120 72 C100 64 70 62 44 68 L44 162 C70 156 100 158 120 166 Z"
+        fill="#ece6d8"
+        stroke="#16130f"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M120 72 C140 64 170 62 196 68 L196 162 C170 156 140 158 120 166 Z"
+        fill="#ece6d8"
+        stroke="#16130f"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+
+      {/* spine */}
+      <line x1="120" y1="72" x2="120" y2="166" stroke="#16130f" strokeWidth="3" />
+
+      {/* text lines — left page */}
+      {[88, 100, 112, 124, 136].map((y, i) => (
+        <line
+          key={`l-${y}`}
+          x1="58"
+          y1={y}
+          x2={i === 4 ? 90 : 106}
+          y2={y}
+          stroke="#16130f"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+      ))}
+
+      {/* text lines — right page */}
+      {[88, 100, 112, 136].map((y, i) => (
+        <line
+          key={`r-${y}`}
+          x1="134"
+          y1={y}
+          x2={i === 3 ? 164 : 184}
+          y2={y}
+          stroke="#16130f"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity="0.55"
+        />
+      ))}
+
+      {/* lime highlight line */}
+      <rect x="134" y="121" width="46" height="8" fill="#c9f24a" stroke="#16130f" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 export default function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -214,6 +309,10 @@ export default function Projects() {
                     {p.visual === "plant" ? (
                       <div className="h-56 w-48">
                         <PlantPrint grown={inView} />
+                      </div>
+                    ) : p.visual === "book" ? (
+                      <div className="h-56 w-64">
+                        <BookVisual />
                       </div>
                     ) : (
                       <BrowserMock />
